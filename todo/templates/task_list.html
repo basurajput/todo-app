@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="task-container">
+
+    <h1 class="page-title">My Tasks</h1>
+
+    <div class="add-task">
+        <a href="{% url 'todo:task_created' %}" class="btn btn-add">Add New Task</a>
+    </div>
+
+    {% if tasks %}
+    <ul class="task-list">
+
+        {% for task in tasks %}
+        <li class="task-item">
+
+            <div class="task-content">
+
+                <h3 class="task-title">
+                    {{ task.title }}
+                </h3>
+
+                <p class="task-description">
+                    {{ task.description }}
+                </p>
+
+                <p class="task-status">
+                    Status:
+                    {% if task.completed %}
+                        <span class="completed">Completed</span>
+                    {% else %}
+                        <span class="pending">Pending</span>
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="task-actions">
+
+                <a href="{% url 'todo:task_update' task.pk %}" class="btn btn-edit">
+                    Edit
+                </a>
+
+                <a href="{% url 'todo:task_delete' task.pk %}" class="btn btn-delete">
+                    Delete
+                </a>
+
+            </div>
+
+        </li>
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <p class="no-task">No tasks available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+```
